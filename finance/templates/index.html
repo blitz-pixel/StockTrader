@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    index
+{% endblock %}
+
+{% block main %}
+    <table>
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Total Shares</th>
+                <th>Current Price</th>
+                <th>Total price</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in uData %}
+            <tr>
+                <td>{{ data["symbol"] }} </td>
+                <td>{{ data["shares"]  }}</td>
+                <td>{{ data["price"] }}</td>
+                <td>{{ data["total_price"] }}</td>
+                <td>{{ data["name"] }} </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h2>Cash: {{ cashBalance }}</h2>
+    <h3>total: {{ totalvalue }}</h3>
+{% endblock %}

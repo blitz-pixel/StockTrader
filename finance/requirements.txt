@@ -1,0 +1,6 @@
+cs50
+Flask
+Flask-Session
+requests
+pk_48ff5a46cbb84705b2c244c387904e69
+$env:API_KEY="pk_48ff5a46cbb84705b2c244c387904e69"

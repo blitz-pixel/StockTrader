@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    history
+{% endblock %}
+
+{% block main %}
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>price</th>
+                <th>Shares</th>
+                <th>Type</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in uData %}
+            <tr>
+                <td> {{ data["sNo"] }}</td>
+                <td>{{ data["symbol"] }} </td>
+                <td>{{ data["name"]  }}</td>
+                <td>{{ data["price"] }}</td>
+                <td>{{ data["no_of_shares"] }}</td>
+                <td>{{ data["transaction_type"] }} </td>
+                <td>{{ data["time"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <button onclick="submitForm()">Delete all Data</button>
+
+    <script>
+        function submitForm() {
+            // Create a form element
+            var form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/history';  
+
+            // Append the form to the document body
+            document.body.appendChild(form);
+
+            // Submit the form
+            form.submit();
+        }
+    </script>
+
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Stock quote
+{% endblock %}
+
+{% block main %}
+        <h2>Stock Quote</h2>
+        <p>Symbol: {{ Stock["symbol"] }}</p>
+        <p>Name: {{ Stock["name"] }}</p>
+        <p>Price: {{ Stock["price"] }}</p>
+    {% endif %}
+{% endblock %}

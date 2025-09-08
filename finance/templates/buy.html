@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    buy
+{% endblock %}
+
+{% block main %}
+    <form action="/buy" method="post" class="row g-3 needs-validation" novalidate>
+        <div class="mb-3">
+            <label for="symbol" class="form-label">Symbol:</label>
+            <input name="symbol" id="symbol" type="text" class="form-control mx-auto w-auto" required>
+            <div class="invalid-feedback">
+                Plese provide a username
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="shares" class="form-label">Stock:</label>
+            <input name="shares" id="shares" type="text" class="form-control mx-auto w-auto"  oninput="checkNumberInput()" required>
+            <div id="numberError" class="invalid-feedback">
+                Please enter a intger greater than 0.
+            </div>
+        </div>
+        <div>
+            <button class="btn btn-primary" type="submit">Submit</button>
+        </div>
+    </form>
+    <script src="{{ url_for('static', filename='validated.js') }}"></script>
+    <script>
+function checkNumberInput() {
+            const numberInput = document.getElementById('shares');
+            const numberError = document.getElementById('numberError');
+            const shares = parseFloat(numberInput.value);
+
+            if (shares <= 0 || isNaN(shares) || !/^\d+$/.test(numberInput.value)) {
+                numberInput.classList.add('is-invalid');
+                numberError.style.display = 'block';
+                return false;
+            } else {
+                numberInput.classList.remove('is-invalid');
+                numberError.style.display = 'none';
+                return true;
+            }
+        }
+    </script>
+ 
+{% endblock %}
